@@ -10,6 +10,7 @@
  */
 import { NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
+import { MODELO_SONNET } from "@/lib/modelos";
 
 export const runtime = "nodejs";
 
@@ -150,7 +151,7 @@ Genera el mensaje listo para enviar.`;
 
   try {
     const response = await client.messages.create({
-      model: "claude-sonnet-4-5",
+      model: MODELO_SONNET,
       max_tokens: 1024,
       system: systemPrompt,
       messages: [{ role: "user", content: userPrompt }],
